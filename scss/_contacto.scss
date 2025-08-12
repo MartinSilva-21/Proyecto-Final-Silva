@@ -1,0 +1,72 @@
+@use 'variables';
+
+.contacto {
+  max-width: 1000px;
+  margin: 3em auto;
+  h1 {
+    text-align: center;
+    margin-bottom: 2em;
+  }
+  
+  .aviso-contacto {
+    background: #fff3cd;
+    border: 1px solid #ffeaa7;
+    border-radius: 8px;
+    padding: 1em;
+    margin-bottom: 2em;
+    text-align: center;
+    
+    p {
+      margin: 0;
+      color: #856404;
+      font-weight: 500;
+    }
+    
+    strong {
+      color: #d68910;
+    }
+  }
+  
+  .contacto-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2em;
+    margin-bottom: 2em;
+    .contacto-item {
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+      padding: 1.2em 1em;
+      text-align: center;
+      h2 {
+        color: variables.$color-primario;
+        font-size: 1.15em;
+        margin-bottom: 0.7em;
+      }
+      p {
+        color: variables.$color-texto;
+      }
+    }
+  }
+  .contacto-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    padding: 2em;
+    label {
+      font-weight: 600;
+    }
+    input, textarea {
+      padding: 0.7em;
+      border-radius: 7px;
+      border: 1px solid #bbb;
+      font-size: 1em;
+    }
+    button.btn {
+      align-self: flex-end;
+    }
+  }
+}

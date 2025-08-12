@@ -1,0 +1,45 @@
+@use 'variables';
+
+/* styles solamente para la pagina de modelos y sus sliders */
+.slider-container {
+  position: relative;
+  max-width: 500px;
+  margin: 3em auto;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+}
+
+.modelo-slide {
+  min-width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 1em;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+}
+
+.modelo-slide .modelo-card {
+  width: 100%;
+  max-width: 300px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  overflow: hidden;
+  transition: transform 0.3s ease;
+  padding: 1em;
+}
+
+.modelo-slide .modelo-card:hover {
+  transform: translateY(-5px);
+}
+
+/* se hace responsive los sliders*/
+@media (max-width: variables.$break-mobile) {
+  .slider-container {
+    margin: 2em 1em;
+  }
+  
+  .modelo-slide {
+    padding: 1em;
+  }
+}

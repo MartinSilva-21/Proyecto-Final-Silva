@@ -1,0 +1,25 @@
+@use 'variables';
+
+.main-header {
+  background: variables.$color-header;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+  position: sticky;
+  top: 0;
+  z-index: 99;
+  transition: box-shadow 0.3s ease;
+}
+
+.main-header:hover {
+  box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+}
+
+.logo img {
+  height: 38px;
+  width: auto;
+  vertical-align: middle;
+  transition: transform 0.3s ease;
+}
+
+.logo img:hover {
+  transform: scale(1.05) rotate(2deg);
+}

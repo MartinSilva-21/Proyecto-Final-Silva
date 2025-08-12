@@ -1,0 +1,19 @@
+@use 'variables';
+
+@media (max-width: variables.$break-mobile) {
+  .hero-content {
+    text-align: center;
+    padding: 1em 0;
+  }
+  .galeria-modelos {
+    grid-template-columns: 1fr;
+    gap: 1em;
+  }
+  .contacto-grid {
+    grid-template-columns: 1fr;
+    gap: 1em;
+  }
+  .contacto-form {
+    padding: 1em;
+  }
+}

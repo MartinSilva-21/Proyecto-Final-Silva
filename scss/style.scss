@@ -1,0 +1,167 @@
+@use 'variables';
+@use 'header';
+@use 'footer';
+@use 'menu';
+@use 'modelos';
+@use 'novedades';
+@use 'concesionarios';
+@use 'contacto';
+@use 'slider';
+@use 'animaciones';
+@use 'responsive';
+
+/* reset*/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* tipo de letra que se usa*/
+body {
+  font-family: 'Montserrat', Arial, sans-serif;
+  background: variables.$color-fondo;
+  color: variables.$color-texto;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+
+
+/* Sección Hero */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 1200px;
+  margin: 2em auto;
+  padding: 0 2em;
+  gap: 2em;
+  animation: fadeInUp 1s ease-out;
+}
+
+.hero-content {
+  text-align: center;
+  max-width: 600px;
+  animation: slideInLeft 0.8s ease-out;
+}
+
+.hero-content h1 {
+  font-size: 2.5em;
+  margin-bottom: 0.5em;
+  color: variables.$color-primario;
+  transition: transform 0.3s ease;
+}
+
+.hero-content h1:hover {
+  transform: scale(1.05);
+}
+
+.hero-content p {
+  font-size: 1.2em;
+  margin-bottom: 1em;
+  color: variables.$color-texto;
+}
+
+.hero-img {
+  max-width: 600px;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+  object-fit: cover;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  animation: slideInRight 0.8s ease-out;
+}
+
+.hero-img:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 16px 48px rgba(0,0,0,0.15);
+}
+
+/* animaciones */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* botones generales */
+.btn {
+  display: inline-block;
+  background: variables.$color-primario;
+  color: #fff;
+  padding: 0.75em 2em;
+  border-radius: 2em;
+  font-size: 1rem;
+  transition: background 0.3s, box-shadow 0.3s, transform 0.2s;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  margin: 1em 0;
+  text-align: center;
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.5s;
+}
+
+.btn:hover::before {
+  left: 100%;
+}
+
+.btn:hover,
+.btn:focus {
+  background: variables.$color-secundario;
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.14);
+}
+
+/* animaciones en las cards */
+.modelo-card {
+  transition: box-shadow 0.3s, transform 0.2s;
+}
+.modelo-card:hover,
+.modelo-card:focus-within {
+  box-shadow: 0 16px 40px rgba(30,30,30,0.08);
+  transform: translateY(-4px) scale(1.02);
+  z-index: 2;
+}

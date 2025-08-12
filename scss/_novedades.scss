@@ -1,0 +1,72 @@
+@use 'variables';
+
+.novedades-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 2.2em;
+  margin-top: 2em;
+}
+.novedad {
+  display: flex;
+  align-items: flex-start;
+  gap: 2em;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+  padding: 1.5em;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+  
+  .novedad-img {
+    width: 180px;
+    height: auto;
+    border-radius: 6px;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+  }
+  .novedad-info {
+    h2 {
+      font-size: 1.35em;
+      margin-bottom: 0.4em;
+      color: variables.$color-primario;
+      transition: color 0.3s ease;
+    }
+    p {
+      color: variables.$color-texto;
+      line-height: 1.6;
+      margin-bottom: 0.8em;
+    }
+    small {
+      color: #666;
+      font-size: 0.9em;
+      font-style: italic;
+      strong {
+        color: variables.$color-primario;
+        font-weight: 600;
+      }
+    }
+  }
+  
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+    
+    .novedad-img {
+      transform: scale(1.05);
+    }
+    
+    .novedad-info h2 {
+      color: variables.$color-menu-hover;
+    }
+  }
+}
+@media (max-width: variables.$break-mobile) {
+  .novedad {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    .novedad-img {
+      width: 100%;
+    }
+  }
+}
